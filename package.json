@@ -1,0 +1,61 @@
+{
+  "name": "n8n-nodes-papr",
+  "version": "0.1.0",
+  "description": "n8n nodes for Papr: send a PDF to be printed near the recipient in India and delivered, with proof of delivery.",
+  "license": "MIT",
+  "homepage": "https://withpapr.com/docs/integrations/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "papr",
+    "print",
+    "delivery",
+    "india"
+  ],
+  "author": {
+    "name": "Better (Jalan Technology Consulting Pvt. Ltd.)",
+    "email": "developers@withpapr.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jalantechnologies/n8n-nodes-papr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jalantechnologies/n8n-nodes-papr/issues"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "n8n-node build && node --test test/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/PaprApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Papr/Papr.node.js",
+      "dist/nodes/PaprTrigger/PaprTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.6.5",
+    "@types/node": "^22.20.8",
+    "eslint": "9.29.0",
+    "n8n-workflow": "^3.6.2",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "git": {
+    "tagName": "v${version}",
+    "commitMessage": "chore: release ${version}"
+  },
+  "github": {
+    "releaseName": "n8n-nodes-papr ${version}"
+  }
+}
