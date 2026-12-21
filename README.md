@@ -2,7 +2,7 @@
 
 This is an n8n community node package. It lets you send documents with Papr from n8n workflows.
 
-Papr prints a PDF near the recipient in India and delivers it, in about 30 minutes in covered cities, with a tracking page and a delivery record.
+Printed documents, delivered anywhere in India. Businesses send invoices and statements, demand and legal notices, offer and appointment letters, and agreements that need a wet signature. Papr prints each document near the recipient and delivers it, with a tracking page and a delivery record. About 30 minutes in covered areas.
 
 [Installation](#installation) · [Operations](#operations) · [Credentials](#credentials) · [Compatibility](#compatibility) · [Usage](#usage) · [Development](#development) · [Resources](#resources)
 
@@ -16,8 +16,8 @@ Follow the [community nodes installation guide](https://docs.n8n.io/integrations
 
 | Resource | Operation | API call |
 | --- | --- | --- |
-| Send | Create: print a PDF (binary data or URL) near the recipient and deliver it | `POST /v1/sends` (multipart) |
-| Send | Get: status, tracking and proof of delivery by PP- code | `GET /v1/sends/{code}` |
+| Send | Create: print a document near the recipient and deliver it (the file is a PDF, from binary data or a URL) | `POST /v1/sends` (multipart) |
+| Send | Get: status, tracking and delivery record by PP- code | `GET /v1/sends/{code}` |
 | Send | Get Many: newest first, filter by status, text or needs attention, with Return All or Limit | `GET /v1/sends` |
 | Send | Cancel: cancel a send that has not been printed, with a full refund | `POST /v1/sends/{code}/cancel` |
 | Balance | Get: the wallet balance available for sends | `GET /v1/balance` |
