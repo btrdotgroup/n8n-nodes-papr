@@ -2,7 +2,9 @@
 
 This is an n8n community node package. It lets you send documents with Papr from n8n workflows.
 
-Printed documents, delivered anywhere in India. Businesses send invoices and statements, demand and legal notices, offer and appointment letters, and agreements that need a wet signature. Papr prints each document near the recipient and delivers it, with a tracking page and a delivery record. About 30 minutes in covered areas.
+Papr: Print and Deliver. Printed documents within 30 minutes, delivered anywhere in India.
+
+Businesses send invoices and statements, demand and legal notices, offer and appointment letters, and agreements that need a wet signature. Papr prints each document near the recipient and delivers it, with a tracking page and a delivery record. 30 minutes in covered areas. Elsewhere we confirm the delivery time when you send.
 
 [Installation](#installation) · [Operations](#operations) · [Credentials](#credentials) · [Compatibility](#compatibility) · [Usage](#usage) · [Development](#development) · [Resources](#resources)
 
