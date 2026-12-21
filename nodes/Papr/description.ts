@@ -30,13 +30,13 @@ export const sendOperations: INodeProperties = {
 		{
 			name: 'Create',
 			value: 'create',
-			description: 'Print a PDF near the recipient and deliver it',
+			description: 'Print a document near the recipient and deliver it. The file must be a PDF.',
 			action: 'Create a send',
 		},
 		{
 			name: 'Get',
 			value: 'get',
-			description: 'Get a send with its status and proof of delivery',
+			description: 'Get a send with its status and delivery record',
 			action: 'Get a send',
 		},
 		{
