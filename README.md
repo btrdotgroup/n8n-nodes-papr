@@ -73,7 +73,7 @@ Tests call the compiled nodes with a fake n8n context and fake HTTP helpers, so 
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
 - [Papr n8n guide](https://withpapr.com/docs/integrations/n8n)
 - [Papr API documentation](https://withpapr.com/docs/api)
-- Support: developers@withpapr.com
+- Support: developer@btr.group
 
 ## Releasing
 
