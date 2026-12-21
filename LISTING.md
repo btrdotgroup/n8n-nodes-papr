@@ -4,17 +4,17 @@ Used for the npm package description, the README and the n8n Creator Portal subm
 
 ## Name
 
-Papr (package `n8n-nodes-papr`)
+Papr: Print and Deliver (package `n8n-nodes-papr`). The nodes keep the short name Papr and Papr Trigger on the canvas.
 
 ## Short description
 
-Print and deliver documents anywhere in India, with proof of delivery.
+Printed documents within 30 minutes, delivered anywhere in India.
 
 ## Long description
 
-Printed documents, delivered anywhere in India.
+Printed documents within 30 minutes, delivered anywhere in India.
 
-Send a document and an address. Papr prints it near the recipient and delivers it, with a delivery record: the delivery time and, where available, who received it and a photo. Every send has a tracking page. About 30 minutes in covered areas.
+Send a document and an address. Papr prints it near the recipient and delivers it, with a delivery record: the delivery time and, where available, who received it and a photo. Every send has a tracking page. 30 minutes in covered areas. Elsewhere we confirm the delivery time when you send.
 
 The Papr node sends documents from any workflow: an invoice from your accounting system, an offer letter from your HR tool, a notice from a form. The Papr Trigger starts a workflow when a document is delivered or fails, so you can write the delivery record back to your CRM, ledger or case file.
 
