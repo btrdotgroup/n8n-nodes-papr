@@ -8,11 +8,13 @@ Papr (package `n8n-nodes-papr`)
 
 ## Short description
 
-Send invoices, notices and letters as printed documents. Papr prints them near the recipient in India and delivers them, with a delivery record.
+Print and deliver documents anywhere in India, with proof of delivery.
 
 ## Long description
 
-Papr delivers printed documents for businesses in India. Send a document and an address. Papr prints it near the recipient and delivers it, in about 30 minutes in covered areas. Every send has a tracking page and a delivery record: the delivery time and, where available, who received it and a photo.
+Printed documents, delivered anywhere in India.
+
+Send a document and an address. Papr prints it near the recipient and delivers it, with a delivery record: the delivery time and, where available, who received it and a photo. Every send has a tracking page. About 30 minutes in covered areas.
 
 The Papr node sends documents from any workflow: an invoice from your accounting system, an offer letter from your HR tool, a notice from a form. The Papr Trigger starts a workflow when a document is delivered or fails, so you can write the delivery record back to your CRM, ledger or case file.
 

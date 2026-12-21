@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-papr",
   "version": "0.1.0",
-  "description": "n8n nodes for Papr: send invoices, notices and letters to be printed near the recipient in India and delivered, with a delivery record.",
+  "description": "n8n nodes for Papr: print and deliver documents anywhere in India, with proof of delivery.",
   "license": "MIT",
   "homepage": "https://withpapr.com/docs/integrations/n8n",
   "keywords": [
