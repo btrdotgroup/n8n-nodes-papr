@@ -17,10 +17,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jalantechnologies/n8n-nodes-papr.git"
+    "url": "git+https://github.com/btrdotgroup/n8n-nodes-papr.git"
   },
   "bugs": {
-    "url": "https://github.com/jalantechnologies/n8n-nodes-papr/issues"
+    "url": "https://github.com/btrdotgroup/n8n-nodes-papr/issues"
   },
   "scripts": {
     "build": "n8n-node build",

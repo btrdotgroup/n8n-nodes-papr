@@ -13,7 +13,7 @@
 
 ## npm auth
 
-- Trusted publishing (OIDC): the package on npmjs.com trusts GitHub Actions, repo `jalantechnologies/n8n-nodes-papr`, workflow `publish.yml`. No token is stored in GitHub.
+- Trusted publishing (OIDC): the package on npmjs.com trusts GitHub Actions, repo `btrdotgroup/n8n-nodes-papr`, workflow `publish.yml`. No token is stored in GitHub.
 - Fallback: an npm granular token with publish rights saved as the `NPM_TOKEN` repository secret. The workflow uses it when it is set. Remove it once trusted publishing works.
 
 The npm package belongs to the `better-devv` npm account (Better, Jalan Technology Consulting Pvt. Ltd.).

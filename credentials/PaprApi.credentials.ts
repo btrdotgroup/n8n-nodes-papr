@@ -14,7 +14,7 @@ export class PaprApi implements ICredentialType {
 	icon: Icon = { light: 'file:papr.light.svg', dark: 'file:papr.dark.svg' };
 
 	documentationUrl =
-		'https://github.com/jalantechnologies/n8n-nodes-papr#credentials';
+		'https://github.com/btrdotgroup/n8n-nodes-papr#credentials';
 
 	properties: INodeProperties[] = [
 		{
