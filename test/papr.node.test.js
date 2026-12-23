@@ -13,8 +13,10 @@ const createParams = (overrides = {}) => ({
 	fileSource: 'binary',
 	binaryPropertyName: 'data',
 	recipientName: 'Asha Rao',
-	recipientPhone: '+919876543210',
-	addressLine1: '12 MG Road',
+	recipientPhone: '+91 98765 43210',
+	houseNumber: 'Flat 402',
+	building: 'Prestige Towers',
+	area: 'MG Road',
 	city: 'Bengaluru',
 	state: 'Karnataka',
 	pincode: '560001',
@@ -44,6 +46,11 @@ test('create send posts the binary PDF as multipart with the recipient and optio
 	assert.match(body, /filename="INV-1001.pdf"/);
 	assert.match(body, /"landmark":"Near the metro"/);
 	assert.match(body, /"pincode":"560001"/);
+	assert.match(body, /"phone":"9876543210"/);
+	assert.match(body, /"house_number":"Flat 402"/);
+	assert.match(body, /"building":"Prestige Towers"/);
+	assert.match(body, /"area":"MG Road"/);
+	assert.doesNotMatch(body, /address_line/);
 	assert.match(body, /name="color_mode"\r\n\r\ncolor/);
 	assert.match(body, /name="copies"\r\n\r\n2/);
 	assert.match(body, /name="reference"\r\n\r\nINV-1001/);
@@ -77,6 +84,57 @@ test('create send refuses a file that is not a PDF before calling Papr', async (
 
 	await assert.rejects(run(ctx), /The file is not a PDF/);
 	assert.equal(api.calls.length, 0);
+});
+
+for (const [label, phone] of [
+	['missing', ''],
+	['a landline', '022 2345 6789'],
+	['a toll free number', '1800 123 4567'],
+]) {
+	test(`create send refuses a recipient phone that is ${label} before calling Papr`, async () => {
+		const api = fakeApi({});
+		const ctx = executeContext({
+			params: createParams({ recipientPhone: phone }),
+			api,
+			binary: { data: { bytes: PDF, meta: { fileName: 'INV-1001.pdf' } } },
+		});
+
+		await assert.rejects(run(ctx), /Add the recipient's 10 digit mobile number. Landlines are not accepted./);
+		assert.equal(api.calls.length, 0);
+	});
+}
+
+for (const [parameter, message] of [
+	['houseNumber', /house, flat or office number/],
+	['building', /building or society name/],
+	['area', /street or area/],
+]) {
+	test(`create send refuses a recipient without ${parameter} before calling Papr`, async () => {
+		const api = fakeApi({});
+		const ctx = executeContext({
+			params: createParams({ [parameter]: ' ' }),
+			api,
+			binary: { data: { bytes: PDF, meta: { fileName: 'INV-1001.pdf' } } },
+		});
+
+		await assert.rejects(run(ctx), message);
+		assert.equal(api.calls.length, 0);
+	});
+}
+
+test('create send passes the floor and normalises a mobile with a leading 0', async () => {
+	const api = fakeApi({ [`POST ${API}/sends`]: { id: 'PP-7KQ2MX' } });
+	const ctx = executeContext({
+		params: createParams({ recipientPhone: '09876543210', additionalFields: { floor: '4th floor' } }),
+		api,
+		binary: { data: { bytes: PDF, meta: { fileName: 'INV-1001.pdf' } } },
+	});
+
+	await run(ctx);
+
+	const body = await new Response(api.calls[0].body).text();
+	assert.match(body, /"phone":"9876543210"/);
+	assert.match(body, /"floor":"4th floor"/);
 });
 
 test('get many follows cursors until the limit', async () => {
