@@ -5,10 +5,10 @@
 	"categories": ["Communication", "Productivity"],
 	"resources": {
 		"credentialDocumentation": [
-			{ "url": "https://github.com/jalantechnologies/n8n-nodes-papr#credentials" }
+			{ "url": "https://github.com/btrdotgroup/n8n-nodes-papr#credentials" }
 		],
 		"primaryDocumentation": [
-			{ "url": "https://github.com/jalantechnologies/n8n-nodes-papr" }
+			{ "url": "https://github.com/btrdotgroup/n8n-nodes-papr" }
 		]
 	}
 }
