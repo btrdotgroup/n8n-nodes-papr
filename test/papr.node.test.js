@@ -260,7 +260,7 @@ test('a JSON response given as text is parsed', async () => {
 	assert.equal(out[0].json.id, 'PP-7KQ2MX');
 });
 
-test('continue on fail keeps the field problems in description', async () => {
+test('continue on fail keeps the field problems in details', async () => {
 	const api = fakeApi({
 		[`POST ${API}/sends`]: httpStatus(400, { error: { message: 'Some fields are invalid.', fields: { 'recipient.state': 'Pick a state.' } } }),
 	});
@@ -273,5 +273,5 @@ test('continue on fail keeps the field problems in description', async () => {
 
 	const [out] = await run(ctx);
 
-	assert.deepEqual(out[0].json, { error: 'Some fields are invalid.', description: 'Pick a state.' });
+	assert.deepEqual(out[0].json, { error: 'Some fields are invalid.', details: 'Pick a state.' });
 });
