@@ -35,4 +35,4 @@ Communication, Productivity (set in the `.node.json` codex files).
 
 ## Icon
 
-`nodes/Papr/papr.light.svg` and `papr.dark.svg` (Papr page mark, light and dark variants).
+`papr.light.svg` and `papr.dark.svg` in `nodes/Papr`, `nodes/PaprTrigger` and `credentials` (Papr symbol: white "P." on Bluebonnet, the same file for light and dark themes). Source: `btrdotgroup/papr` `docs/brand/assets/papr-symbol.svg`.
