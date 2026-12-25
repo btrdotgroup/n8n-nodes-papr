@@ -4,6 +4,15 @@ const { NodeOperationError } = require('n8n-workflow');
 
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n');
 
+class HttpStatus {
+	constructor(statusCode, body) {
+		this.statusCode = statusCode;
+		this.body = body;
+	}
+}
+
+const httpStatus = (statusCode, body) => new HttpStatus(statusCode, body);
+
 function fakeApi(routes) {
 	const calls = [];
 	const handler = async (credential, options) => {
@@ -11,16 +20,19 @@ function fakeApi(routes) {
 		const key = `${options.method} ${options.url}`;
 		const route = routes[key];
 		if (!route) throw new Error(`No fake route for ${key}`);
-		return typeof route === 'function' ? route(options, calls.length) : route;
+		const result = typeof route === 'function' ? route(options, calls.length) : route;
+		const response = result instanceof HttpStatus ? result : httpStatus(200, result);
+		return options.returnFullResponse ? response : response.body;
 	};
 	return { calls, handler };
 }
 
-function executeContext({ params, items = [{ json: {} }], api, binary, download, continueOnFail = false }) {
+function executeContext({ params, items = [{ json: {} }], api, binary, download, continueOnFail = false, executionId = '501' }) {
 	const paramsFor = (i) => (Array.isArray(params) ? params[i] : params);
 	return {
 		getInputData: () => items,
-		getNode: () => ({ name: 'Papr', type: 'n8n-nodes-papr.papr', typeVersion: 1, parameters: {} }),
+		getExecutionId: () => executionId,
+		getNode: () => ({ id: 'node-1', name: 'Papr', type: 'n8n-nodes-papr.papr', typeVersion: 1, parameters: {} }),
 		getNodeParameter: (name, i, fallback) => {
 			const value = paramsFor(i)[name];
 			if (value === undefined && fallback === undefined) throw new Error(`Missing parameter ${name}`);
@@ -64,4 +76,4 @@ const event = (id, type, createdAt, send = {}) => ({
 	data: { object: { id: 'PP-7KQ2MX', object: 'send', status: 'delivered', ...send } },
 });
 
-module.exports = { PDF, fakeApi, executeContext, pollContext, event };
+module.exports = { PDF, fakeApi, httpStatus, executeContext, pollContext, event };

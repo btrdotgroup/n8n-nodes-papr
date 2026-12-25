@@ -55,7 +55,9 @@ export class Papr implements INodeType {
 				for (const json of rows) returnData.push({ json, pairedItem: { item: i } });
 			} catch (error) {
 				if (this.continueOnFail()) {
-					returnData.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
+					const { message, description } = error as NodeOperationError;
+					const json: IDataObject = description ? { error: message, details: description } : { error: message };
+					returnData.push({ json, pairedItem: { item: i } });
 					continue;
 				}
 				if (error instanceof NodeOperationError) {

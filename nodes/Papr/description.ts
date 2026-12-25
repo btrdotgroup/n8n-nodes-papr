@@ -254,7 +254,7 @@ export const sendFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'A value unique to this document, such as an invoice ID. Sending the same key again within 24 hours returns the first send instead of printing twice.',
+					'A value unique to this document, such as an invoice ID. Sending the same key again within 24 hours returns the first send instead of printing twice. Left empty, the node builds one from the execution, node and item, so Retry On Fail never prints twice.',
 			},
 			{
 				displayName: 'Landmark',
