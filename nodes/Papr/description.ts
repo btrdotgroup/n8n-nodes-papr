@@ -30,7 +30,7 @@ export const sendOperations: INodeProperties = {
 		{
 			name: 'Create',
 			value: 'create',
-			description: 'Print a document near the recipient and deliver it. The file must be a PDF.',
+			description: 'Papr prints the document and delivers it. Needs the recipient\'s mobile number and full address. The file must be a PDF. Charges your Papr wallet.',
 			action: 'Create a send',
 		},
 		{
@@ -172,7 +172,7 @@ export const sendFields: INodeProperties[] = [
 		required: true,
 		default: '',
 		displayOptions: onSend(['create']),
-		description: 'Decides whether about 30 minute delivery applies',
+		description: 'City of the delivery address',
 	},
 	{
 		displayName: 'State',

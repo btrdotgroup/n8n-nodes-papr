@@ -1,6 +1,6 @@
 # n8n listing copy
 
-Used for the npm package description, the README and the n8n Creator Portal submission. The full listing pack (status, test evidence, founder steps, templates) is in `btrdotgroup/papr-integrations` at `listings/n8n.md`.
+Used for the npm package description, the README and the n8n Creator Portal submission. The lines come from `listings/COPY.md` in `btrdotgroup/papr-integrations`. The full listing pack (status, test evidence, founder steps, templates) is in `btrdotgroup/papr-integrations` at `listings/n8n.md`.
 
 ## Name
 
@@ -8,17 +8,19 @@ Papr (package `n8n-nodes-papr`). The nodes are Papr and Papr Trigger on the canv
 
 ## Short description
 
-Print and deliver documents anywhere in India from your workflows.
+Send a document on paper from any n8n workflow. We print and deliver it anywhere in India in 30 minutes.
 
 ## Long description
 
-Papr (withpapr.com) prints a business's document and delivers it in India, with a tracking page and a delivery record: the delivery time and, where available, who received it and a photo.
+We print and deliver your documents anywhere in India in 30 minutes.
 
-The Papr node sends documents from any workflow: an invoice from your accounting system, an offer letter from your HR tool, a notice from a form or a spreadsheet row. The Papr Trigger starts a workflow when a document is delivered or fails, so you can write the delivery record back to your CRM, ledger or case file.
+The Papr node sends a document on paper from any n8n workflow: an invoice from your accounting system, an offer letter from your HR tool, a notice from a form or a spreadsheet row. Add the recipient's name, mobile number and address. We print it, pack it and deliver it. The Papr Trigger starts a workflow when a document is delivered or fails, so you can write the result back to your CRM, ledger or case file.
 
-About 30 minutes in express PIN codes. Within one business day in other covered areas. For other addresses Papr confirms the time after you send, or refunds in full. These are estimates.
+Every send gets a tracking link, so you can see when it was delivered. Try it first with a test key. Nothing is printed or charged. The recipient's mobile number is required on every send.
 
-One page in black and white costs ₹44 including GST, with no subscription. You pay from a prepaid company wallet and get a full refund if a send cannot be delivered. Test API keys simulate delivery, so you can build and test a workflow without printing or paying. The recipient's mobile number is required on every send.
+A 1 page send costs ₹44, including GST. No subscription. You pay from a prepaid wallet.
+
+Delivery time depends on the address: 30 minutes in express PIN codes, one business day in other covered areas. If we cannot deliver, you get a full refund.
 
 Papr is not a courier or postal service. The delivery record is not proof of legal service.
 
