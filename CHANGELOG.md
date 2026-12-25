@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 - Create send always sends an Idempotency-Key. Left empty, the node builds one from the execution, node and item, so Retry On Fail never prints a document twice.
 - Errors show Papr's message, each field problem and the request ID, instead of only "Some fields are invalid." With Continue On Fail or the error output, the item has `error` and `details`, so it still goes to the error output.

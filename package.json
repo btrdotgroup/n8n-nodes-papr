@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-papr",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Papr for n8n: print and deliver documents anywhere in India from your workflows. Invoices, notices, letters and agreements, with a tracking page and delivery record.",
   "license": "MIT",
   "homepage": "https://withpapr.com/docs/integrations/n8n?utm_source=n8n&utm_medium=listing",
