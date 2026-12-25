@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Create send always sends an Idempotency-Key. Left empty, the node builds one from the execution, node and item, so Retry On Fail never prints a document twice.
+- Errors show Papr's message, each field problem and the request ID, instead of only "Some fields are invalid."
+
 ## 0.1.2
 
 - Create send: the recipient's 10 digit mobile is required and checked before calling Papr. Landlines are refused.
