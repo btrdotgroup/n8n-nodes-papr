@@ -107,10 +107,15 @@ export async function createSend(this: IExecuteFunctions, i: number): Promise<ID
 	if (extra.note) form.append('note', extra.note as string);
 	if (extra.save_to_address_book) form.append('save_to_address_book', 'true');
 
-	const headers: IDataObject = {};
-	if (extra.idempotencyKey) headers['Idempotency-Key'] = extra.idempotencyKey;
+	const headers: IDataObject = { 'Idempotency-Key': idempotencyKey.call(this, i, extra) };
 
 	return await paprRequest.call(this, 'POST', '/sends', { body: form, headers, json: false });
+}
+
+function idempotencyKey(this: IExecuteFunctions, i: number, extra: IDataObject): string {
+	const chosen = text(extra.idempotencyKey);
+	if (chosen) return chosen;
+	return `n8n-${this.getExecutionId()}-${this.getNode().id}-${i}`;
 }
 
 export async function getSend(this: IExecuteFunctions, i: number): Promise<IDataObject> {

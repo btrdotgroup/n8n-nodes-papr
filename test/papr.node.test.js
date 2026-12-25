@@ -74,6 +74,19 @@ test('create send downloads a PDF from a URL without Papr credentials', async ()
 	assert.match(body, /filename="offer letter.pdf"/);
 });
 
+test('create send without an idempotency key sends one built from the execution, node and item', async () => {
+	const api = fakeApi({ [`POST ${API}/sends`]: { id: 'PP-7KQ2MX' } });
+	const binary = { data: { bytes: PDF, meta: { fileName: 'INV-1001.pdf' } } };
+	const params = createParams({ additionalFields: {} });
+	const items = [{ json: {} }, { json: {} }];
+
+	await run(executeContext({ params, items, api, binary, executionId: '77' }));
+	await run(executeContext({ params, items, api, binary, executionId: '77' }));
+
+	const keys = api.calls.map((call) => call.headers['Idempotency-Key']);
+	assert.deepEqual(keys, ['n8n-77-node-1-0', 'n8n-77-node-1-1', 'n8n-77-node-1-0', 'n8n-77-node-1-1']);
+});
+
 test('create send refuses a file that is not a PDF before calling Papr', async () => {
 	const api = fakeApi({});
 	const ctx = executeContext({
