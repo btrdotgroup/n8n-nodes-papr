@@ -81,4 +81,5 @@ Releases are published to npm from GitHub Actions with npm provenance, which n8n
 
 ## Version history
 
+- 0.1.2: Recipient mobile required on create send, structured address, and the Papr symbol as the node and credential icon.
 - 0.1.0: Papr node (send create, get, get many, cancel; balance get) and Papr Trigger (polling).

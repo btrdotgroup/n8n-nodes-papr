@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-papr",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Papr: Print and Deliver for n8n. Printed documents within 30 minutes, delivered anywhere in India.",
   "license": "MIT",
   "homepage": "https://withpapr.com/docs/integrations/n8n",
