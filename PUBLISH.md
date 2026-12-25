@@ -39,6 +39,6 @@ From https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nod
 - [x] README with operations, credentials, compatibility and usage.
 - [x] MIT license.
 - [x] Public source repo.
-- [ ] Published from GitHub Actions with npm provenance.
-- [ ] `npx @n8n/scan-community-package n8n-nodes-papr` passes on the published version.
-- [ ] Submitted in the n8n Creator Portal with a Papr test key for the reviewer. Listing copy is in `LISTING.md`.
+- [x] Published from GitHub Actions with npm provenance (0.1.0, 0.1.1 and 0.1.2 all carry SLSA provenance).
+- [x] `npx @n8n/scan-community-package n8n-nodes-papr` passes on 0.1.2 (run 25 Dec 2026, needs Node 24).
+- [ ] Submitted in the n8n Creator Portal (https://creators.n8n.io/nodes) with a Papr test key for the reviewer. Listing copy is in `LISTING.md`.

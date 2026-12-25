@@ -34,7 +34,7 @@ export class Papr implements INodeType {
 		group: ['output'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Printed documents within 30 minutes, delivered anywhere in India',
+		description: 'Print and deliver documents anywhere in India',
 		defaults: { name: 'Papr' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
