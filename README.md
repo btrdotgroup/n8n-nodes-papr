@@ -1,8 +1,8 @@
 # n8n-nodes-papr
 
-The Papr node for n8n. Send a document and an address from any workflow, and Papr ([withpapr.com](https://withpapr.com/?utm_source=n8n&utm_medium=listing)) prints it and delivers it in India, with a tracking page and a delivery record.
+The Papr node for n8n. Send a document on paper from any n8n workflow. Papr ([withpapr.com](https://withpapr.com/?utm_source=n8n&utm_medium=listing)) prints and delivers it anywhere in India in 30 minutes.
 
-Businesses use it for invoices and statements, demand and legal notices, offer and appointment letters, and agreements that need a wet signature. The Papr Trigger starts a workflow when a document is delivered or fails, so you can write the result back to your CRM, ledger or case file.
+Skip the printing, packing and courier. Use it for invoices and statements, notices, offer letters and agreements that need a wet signature. The Papr Trigger starts a workflow when a document is delivered or fails, so you can write the result back to your CRM, ledger or case file.
 
 ![The Papr node creating a send in n8n](.github/images/papr-node-create-send.png)
 
@@ -68,9 +68,9 @@ Create send always sends an `Idempotency-Key` header. Papr keeps a key for 24 ho
 
 ## Pricing and delivery
 
-One page in black and white costs ₹44 including GST. No subscription. You pay from a prepaid company wallet. A send that cannot be delivered is refunded in full. Current prices: [withpapr.com](https://withpapr.com/?utm_source=n8n&utm_medium=listing).
+A 1 page send costs ₹44, including GST. No subscription. You pay from a prepaid wallet. Current prices: [withpapr.com](https://withpapr.com/?utm_source=n8n&utm_medium=listing).
 
-About 30 minutes in express PIN codes. Within one business day in other covered areas. For other addresses Papr confirms the time after you send, or refunds in full. These are estimates.
+Delivery time depends on the address: 30 minutes in express PIN codes, one business day in other covered areas. If we cannot deliver, you get a full refund.
 
 Papr is not a courier or postal service. The delivery record is not proof of legal service.
 

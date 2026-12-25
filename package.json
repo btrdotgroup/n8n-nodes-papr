@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-papr",
   "version": "0.1.3",
-  "description": "Papr for n8n: print and deliver documents anywhere in India from your workflows. Invoices, notices, letters and agreements, with a tracking page and delivery record.",
+  "description": "Papr node for n8n: send a document on paper from any n8n workflow. We print and deliver it anywhere in India in 30 minutes.",
   "license": "MIT",
   "homepage": "https://withpapr.com/docs/integrations/n8n?utm_source=n8n&utm_medium=listing",
   "keywords": [
