@@ -4,6 +4,15 @@ const { NodeOperationError } = require('n8n-workflow');
 
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n');
 
+class HttpStatus {
+	constructor(statusCode, body) {
+		this.statusCode = statusCode;
+		this.body = body;
+	}
+}
+
+const httpStatus = (statusCode, body) => new HttpStatus(statusCode, body);
+
 function fakeApi(routes) {
 	const calls = [];
 	const handler = async (credential, options) => {
@@ -11,7 +20,9 @@ function fakeApi(routes) {
 		const key = `${options.method} ${options.url}`;
 		const route = routes[key];
 		if (!route) throw new Error(`No fake route for ${key}`);
-		return typeof route === 'function' ? route(options, calls.length) : route;
+		const result = typeof route === 'function' ? route(options, calls.length) : route;
+		const response = result instanceof HttpStatus ? result : httpStatus(200, result);
+		return options.returnFullResponse ? response : response.body;
 	};
 	return { calls, handler };
 }
@@ -65,4 +76,4 @@ const event = (id, type, createdAt, send = {}) => ({
 	data: { object: { id: 'PP-7KQ2MX', object: 'send', status: 'delivered', ...send } },
 });
 
-module.exports = { PDF, fakeApi, executeContext, pollContext, event };
+module.exports = { PDF, fakeApi, httpStatus, executeContext, pollContext, event };
