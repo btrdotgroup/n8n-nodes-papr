@@ -6,6 +6,7 @@ import type {
 	IPollFunctions,
 } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
+import { withRupeeFields } from '../Papr/money';
 import { paprRequest } from '../Papr/transport';
 
 type PollState = { lastCreatedAt?: string; seenIds?: string[] };
@@ -14,13 +15,13 @@ const STATUS_EVENTS = ['send.printing', 'send.delivered', 'send.failed', 'send.c
 
 function toItem(event: IDataObject): IDataObject {
 	const send = ((event.data as IDataObject | undefined)?.object as IDataObject | undefined) ?? {};
-	return {
+	return withRupeeFields({
 		...send,
 		send_id: send.id,
 		event_id: event.id,
 		event_type: event.type,
 		event_created_at: event.created_at,
-	};
+	});
 }
 
 function selectNew(events: IDataObject[], state: PollState): IDataObject[] {

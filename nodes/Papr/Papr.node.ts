@@ -8,6 +8,7 @@ import type {
 } from 'n8n-workflow';
 import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 import { balanceOperations, resourceProperty, sendFields, sendOperations } from './description';
+import { withRupeeFields } from './money';
 import { cancelSend, createSend, getBalance, getSend, listSends } from './send';
 
 async function runOperation(
@@ -52,7 +53,7 @@ export class Papr implements INodeType {
 			try {
 				const result = await runOperation.call(this, resource, operation, i);
 				const rows = Array.isArray(result) ? result : [result];
-				for (const json of rows) returnData.push({ json, pairedItem: { item: i } });
+				for (const row of rows) returnData.push({ json: withRupeeFields(row), pairedItem: { item: i } });
 			} catch (error) {
 				if (this.continueOnFail()) {
 					const { message, description } = error as NodeOperationError;

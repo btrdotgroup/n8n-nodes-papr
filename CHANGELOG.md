@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Every `*_paise` field in Papr node and Papr Trigger output, at any depth, now has `*_rupees` (a decimal number, e.g. 44) and `*_formatted` (e.g. ₹44.00, Indian digit grouping) next to it. An AI agent read a ₹8,618 balance as ₹8,61,800 and a ₹44 price as ₹4,400 (#12). Paise fields are unchanged.
+- Operation descriptions, which AI agents see as the tool description, say `*_paise` is paise (100 paise = ₹1) and to quote the rupee fields.
+
 ## 0.1.3
 
 - Create send always sends an Idempotency-Key. Left empty, the node builds one from the execution, node and item, so Retry On Fail never prints a document twice.
