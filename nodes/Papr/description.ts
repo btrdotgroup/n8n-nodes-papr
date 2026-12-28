@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { AMOUNTS_NOTE } from './money';
 
 const onSend = (operation: string[]) => ({ show: { resource: ['send'], operation } });
 
@@ -24,25 +25,25 @@ export const sendOperations: INodeProperties = {
 		{
 			name: 'Cancel',
 			value: 'cancel',
-			description: 'Cancel a send that has not been printed and refund it',
+			description: `Cancel a send that has not been printed and refund it. ${AMOUNTS_NOTE}.`,
 			action: 'Cancel a send',
 		},
 		{
 			name: 'Create',
 			value: 'create',
-			description: 'Papr prints the document and delivers it. Needs the recipient\'s mobile number and full address. The file must be a PDF. Charges your Papr wallet.',
+			description: `Papr prints the document and delivers it. Needs the recipient's mobile number and full address. The file must be a PDF. Charges your Papr wallet. ${AMOUNTS_NOTE}.`,
 			action: 'Create a send',
 		},
 		{
 			name: 'Get',
 			value: 'get',
-			description: 'Get a send with its status and delivery record',
+			description: `Get a send with its status, price and delivery record. ${AMOUNTS_NOTE}.`,
 			action: 'Get a send',
 		},
 		{
 			name: 'Get Many',
 			value: 'getAll',
-			description: 'List sends, newest first',
+			description: `List sends, newest first. ${AMOUNTS_NOTE}.`,
 			action: 'Get many sends',
 		},
 	],
@@ -59,7 +60,7 @@ export const balanceOperations: INodeProperties = {
 		{
 			name: 'Get',
 			value: 'get',
-			description: 'Get the wallet balance available for sends',
+			description: `Get the wallet balance available for sends. ${AMOUNTS_NOTE}.`,
 			action: 'Get the balance',
 		},
 	],

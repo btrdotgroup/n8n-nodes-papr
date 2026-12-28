@@ -43,6 +43,8 @@ Every request sends `Papr-Version: 2026-12-01`, so responses keep the same shape
 | Send | Cancel | Cancel a send that has not been printed, with a full refund. |
 | Balance | Get | The wallet balance available for sends. |
 
+Amounts: Papr returns money as whole paise (`available_paise: 861800` is ₹8,618). Next to every `*_paise` field the node adds `*_rupees` (8618) and `*_formatted` (₹8,618.00), in the Papr node and the Papr Trigger, so an AI agent or a later node does not read paise as rupees. The paise fields stay as they were.
+
 Create needs the recipient's name, their own 10 digit Indian mobile number, house or office number, building, street or area, city, state and PIN code. The mobile number is required on every send and is used only to reach the recipient for delivery. Landlines are refused. The node checks these fields, and that the file is a PDF, before calling Papr, so a bad row fails without a charge.
 
 **Papr Trigger** (polling)
@@ -116,6 +118,7 @@ Releases are published to npm from GitHub Actions with npm provenance. See [PUBL
 
 ## Version history
 
+- 0.1.4: Every `*_paise` amount also comes as `*_rupees` and `*_formatted`, and the tool descriptions say amounts are in paise.
 - 0.1.3: Create send always sends an idempotency key, errors show Papr's field messages and request ID, and a new README.
 - 0.1.2: Recipient mobile required on create send, structured address, and the Papr symbol as the node and credential icon.
 - 0.1.0: Papr node (send create, get, get many, cancel; balance get) and Papr Trigger (polling).

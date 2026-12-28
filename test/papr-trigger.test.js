@@ -23,7 +23,7 @@ test('later polls emit only new events, oldest first, once each', async () => {
 	const staticData = { lastCreatedAt: '2026-12-20T10:00:00Z', seenIds: ['evt_1'] };
 	const page = {
 		data: [
-			event('evt_3', 'send.delivered', '2026-12-20T10:05:00Z', { id: 'PP-B' }),
+			event('evt_3', 'send.delivered', '2026-12-20T10:05:00Z', { id: 'PP-B', total_paise: 4400 }),
 			event('evt_2', 'send.delivered', '2026-12-20T10:00:00Z', { id: 'PP-A' }),
 			event('evt_1', 'send.delivered', '2026-12-20T10:00:00Z'),
 		],
@@ -35,6 +35,7 @@ test('later polls emit only new events, oldest first, once each', async () => {
 
 	assert.deepEqual(first[0].map((i) => i.json.event_id), ['evt_2', 'evt_3']);
 	assert.equal(first[0][1].json.send_id, 'PP-B');
+	assert.equal(first[0][1].json.total_formatted, '₹44.00');
 	assert.equal(second, null);
 });
 

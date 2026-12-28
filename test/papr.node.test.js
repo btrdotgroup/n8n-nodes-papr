@@ -193,6 +193,48 @@ test('balance returns the wallet', async () => {
 	const api = fakeApi({ [`GET ${API}/balance`]: { object: 'balance', available_paise: 100000 } });
 	const [out] = await run(executeContext({ params: { resource: 'balance', operation: 'get' }, api }));
 	assert.equal(out[0].json.available_paise, 100000);
+	assert.equal(out[0].json.available_rupees, 1000);
+	assert.equal(out[0].json.available_formatted, '₹1,000.00');
+});
+
+test('every paise amount also comes in rupees, so an AI agent cannot read ₹8,618 as ₹8,61,800', async () => {
+	const api = fakeApi({
+		[`GET ${API}/balance`]: { object: 'balance', balance_paise: 861800, credit_limit_paise: 0 },
+		[`GET ${API}/sends/PP-7KQ2MX`]: {
+			id: 'PP-7KQ2MX',
+			amount_paise: 4400,
+			surcharge_cap: null,
+			line_items: [{ type: 'print_and_delivery', amount_paise: 4400 }],
+			cancellation: { refunded_paise: 4599 },
+		},
+	});
+
+	const [balance] = await run(executeContext({ params: { resource: 'balance', operation: 'get' }, api }));
+	const [send] = await run(executeContext({ params: { resource: 'send', operation: 'get', sendId: 'PP-7KQ2MX' }, api }));
+
+	assert.deepEqual(balance[0].json, {
+		object: 'balance',
+		balance_paise: 861800,
+		balance_rupees: 8618,
+		balance_formatted: '₹8,618.00',
+		credit_limit_paise: 0,
+		credit_limit_rupees: 0,
+		credit_limit_formatted: '₹0.00',
+	});
+	assert.equal(send[0].json.amount_rupees, 44);
+	assert.equal(send[0].json.amount_formatted, '₹44.00');
+	assert.equal(send[0].json.surcharge_cap, null);
+	assert.deepEqual(send[0].json.line_items[0], { type: 'print_and_delivery', amount_paise: 4400, amount_rupees: 44, amount_formatted: '₹44.00' });
+	assert.deepEqual(send[0].json.cancellation, { refunded_paise: 4599, refunded_rupees: 45.99, refunded_formatted: '₹45.99' });
+});
+
+test('tool descriptions say amounts are paise and to quote the rupee fields', () => {
+	const { properties } = new Papr().description;
+	const operations = properties.filter((p) => p.name === 'operation').flatMap((p) => p.options);
+	for (const op of operations) {
+		assert.match(op.description, /100 paise = ₹1/, op.name);
+		assert.match(op.description, /_rupees/, op.name);
+	}
 });
 
 test('continue on fail returns the error for the failing item', async () => {
